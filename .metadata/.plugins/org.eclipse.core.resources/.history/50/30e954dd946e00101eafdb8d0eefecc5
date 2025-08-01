@@ -1,0 +1,109 @@
+package com.bookStore;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import io.restassured.response.Response;
+
+public class BookStoreApiTest extends BaseApiTest {
+
+    @Test
+    public void testGetBooks() {
+        Response response = getRequestSpec()
+                .get(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testAddBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        Response response = getRequestSpec()
+                .body(book)
+                .post(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 201);
+    }
+
+    @Test
+    public void testUpdateBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        book.setTitle("Updated Title");
+        Response response = getRequestSpec()
+                .body(book)
+                .put(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testDeleteBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        Response response = getRequestSpec()
+                .body(book)
+                .delete(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 204);
+    }
+
+    @Test
+    public void testOptionsBooks() {
+        Response response = getRequestSpec()
+                .options(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testHeadBooks() {
+        Response response = getRequestSpec()
+                .head(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testRegisterUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        Response response = getRequestSpec()
+                .body(user)
+                .post(PropertyUtil.getProperty("user.endpoint"));
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 201);
+    }
+
+    @Test
+    public void testGetUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        Response response = getRequestSpec()
+                .get(PropertyUtil.getProperty("user.endpoint") + "/" + user.getUserId());
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testUpdateUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        user.setUsername("updateduser");
+        Response response = getRequestSpec()
+                .body(user)
+                .put(PropertyUtil.getProperty("user.endpoint") + "/" + user.getUserId());
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testDeleteUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        Response response = getRequestSpec()
+                .delete(PropertyUtil.getProperty("user.endpoint") + "/" + user.getUserId());
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 204);
+    }
+
+    @Test
+    public void testOptionsUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        Response response = getRequestSpec()
+                .options(PropertyUtil.getProperty("user.endpoint") + "/" + user.getUserId());
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testHeadUser() {
+        User user = JsonUtil.fromJsonFile("src/main/resources/user_payload.json", User.class);
+        Response response = getRequestSpec()
+                .head(PropertyUtil.getProperty("user.endpoint") + "/" + user.getUserId());
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+}

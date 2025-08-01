@@ -1,0 +1,59 @@
+package com.bookStore;
+
+import io.restassured.response.Response;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.io.File;
+
+public class BookStoreApiTest extends BaseApiTest {
+
+    @Test
+    public void testGetBooks() {
+        Response response = getRequestSpec()
+                .get(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testAddBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        Response response = getRequestSpec()
+                .body(book)
+                .post(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 201);
+    }
+
+    @Test
+    public void testUpdateBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        book.setTitle("Updated Title");
+        Response response = getRequestSpec()
+                .body(book)
+                .put(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testDeleteBook() {
+        Book book = JsonUtil.fromJsonFile("src/main/resources/book_payload.json", Book.class);
+        Response response = getRequestSpec()
+                .body(book)
+                .delete(PropertyUtil.getProperty("book.endpoint"));
+        Assert.assertTrue(response.getStatusCode() == 200 || response.getStatusCode() == 204);
+    }
+
+    @Test
+    public void testOptionsBooks() {
+        Response response = getRequestSpec()
+                .options(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+
+    @Test
+    public void testHeadBooks() {
+        Response response = getRequestSpec()
+                .head(PropertyUtil.getProperty("books.endpoint"));
+        Assert.assertEquals(response.getStatusCode(), 200);
+    }
+}

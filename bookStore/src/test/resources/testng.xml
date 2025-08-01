@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="BookStoreAPISuite">
+    <listeners>
+        <listener class-name="com.bookStore.ExtentTestNGListener"/>
+    </listeners>
+    <test name="BookStoreAPITests">
+        <classes>
+            <class name="com.bookStore.BookStoreApiTest"/>
+        </classes>
+    </test>
+</suite>
